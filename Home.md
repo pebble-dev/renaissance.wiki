@@ -5,3 +5,5 @@ Similarly to the [Liberation font families](https://fedorahosted.org/liberation-
 There's a lot to do: After detailed information about the glyphs included and their proportions is gathered, we'll need to start creating glyphs.
 
 For more information about milestones, please see the projects tab.
+
+For more information about the font format, please see [the wiki page in the pebble-dev/wiki repo](https://github.com/pebble-dev/wiki/wiki/Firmware-Font-Format).
