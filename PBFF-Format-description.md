@@ -1,49 +1,5 @@
 The `pbff` format is a way encode raster font data in a human-readable fashion.
 
-Here's an example file which encodes four characters from the GOTHIC_18 font:
-
-```
-version 3
-line-height 18
-fallback_codepoint 9647
-
-glyph 32  --   Space
----
--
-glyph 33  --   !
---- 7
- #
- #
- #
- #
- #
- #
- #
-  
-  
- #
- #
--
-glyph 34  --   "
------ 7
- # #
- # #
- # #
- # #
--
-glyph 35  --   #
-------- 7
-   # # 
-   # # 
- ######
-  # #  
-  # #  
-###### 
- # #   
- # #   
--
-```
-
 Here's how it works:
 
 ## Header
@@ -66,3 +22,41 @@ Thereafter, lines with spaces and octothorpes follow.
 (The amount of such lines + The top offset) <= line-height
 
 These lines encode actual character data. It should be noted that the conversion script will choose a bounding box around the octothorpes (which represent a set bit.)
+
+Finally, a line with a hyphen follows to mark the end of the glyph.
+
+Here's an example file which encodes the two characters shown in the image above along with the space character:
+
+```
+version 3
+line-height 18
+fallback_codepoint 9647
+
+glyph 32  --   Space
+---
+-
+glyph 64  --   @
+---------- 6
+   ####
+  #    #
+ #  ### #
+ # #  # #
+ # #  # #
+ #  ### #
+  #    #
+   ###
+-
+glyph 106  --   j
+ ---- 6
+   #
+ 
+  ##
+   #
+   #
+   #
+   #
+   #
+#  #
+ ##
+-
+```
